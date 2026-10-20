@@ -39,6 +39,7 @@ spec:
             {{- end }}
           {{- end }}
           restartPolicy: {{ .Values.restartPolicy }}
+          serviceAccountName: {{ .Values.serviceAccountName | default "default" }}
           containers:
             - name: {{ template "cronjob.fullname" . }}
               image: {{ template "cronjob.image" . }}
