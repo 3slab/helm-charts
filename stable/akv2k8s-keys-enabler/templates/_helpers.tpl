@@ -60,3 +60,12 @@ Create the name of the service account to use
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}
 {{- end }}
+
+
+{{/*
+Nom valide RFC 1123 pour une ressource AzureKeyVaultSecret.
+Remplace les underscores par des tirets, passe en minuscules et tronque à 63 caractères.
+*/}}
+{{- define "akv2k8s-keys-enabler.akvsName" -}}
+{{- printf "%s-%s-%s" (include "akv2k8s-keys-enabler.fullname" .root) .secret .key | replace "_" "-" | lower | trunc 253 | trimSuffix "-" -}}
+{{- end }}
